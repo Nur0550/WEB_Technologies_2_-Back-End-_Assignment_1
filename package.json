@@ -1,0 +1,16 @@
+{
+  "name": "assignment1-songs-api",
+  "version": "1.0.0",
+  "description": "REST-style Songs JSON API built with pure Node.js (Variant 7, Web Technologies 2 - Back End)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "author": "Nurmuhammadjon Abdurahmonov (SE-2531)",
+  "license": "ISC",
+  "dependencies": {}
+}
