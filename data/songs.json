@@ -1,0 +1,56 @@
+[
+  {
+    "id": "a73f8948-7033-4b48-a9d0-9099fea9a433",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "genre": "Rock",
+    "durationSec": 354,
+    "createdAt": "2026-12-18T10:00:00.000Z",
+    "updatedAt": "2026-12-18T10:00:00.000Z"
+  },
+  {
+    "id": "01c3f51d-d183-4339-b95f-5708246cfa04",
+    "title": "Don't Stop Me Now",
+    "artist": "Queen",
+    "genre": "Rock",
+    "durationSec": 209,
+    "createdAt": "2026-12-18T10:05:00.000Z",
+    "updatedAt": "2026-12-18T10:05:00.000Z"
+  },
+  {
+    "id": "34f930c1-385a-4b5f-b7e8-3fa6375161aa",
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "genre": "Synth-pop",
+    "durationSec": 200,
+    "createdAt": "2026-12-18T10:10:00.000Z",
+    "updatedAt": "2026-12-18T10:10:00.000Z"
+  },
+  {
+    "id": "679fcf6c-f423-4fed-a1df-12b64a51796d",
+    "title": "Hotel California",
+    "artist": "Eagles",
+    "genre": "Rock",
+    "durationSec": 391,
+    "createdAt": "2026-12-18T10:15:00.000Z",
+    "updatedAt": "2026-12-18T10:15:00.000Z"
+  },
+  {
+    "id": "3a33711c-8d53-42ef-a2a2-b7ad0b2997fa",
+    "title": "Jyrlyk",
+    "artist": "Dimash Qudaibergen",
+    "genre": "Pop",
+    "durationSec": 245,
+    "createdAt": "2026-12-18T10:20:00.000Z",
+    "updatedAt": "2026-12-18T10:20:00.000Z"
+  },
+  {
+    "id": "06ac1735-3389-43e1-ae9a-4dc0c6ca90b2",
+    "title": "Shape of You",
+    "artist": "Ed Sheeran",
+    "genre": "Pop",
+    "durationSec": 233,
+    "createdAt": "2026-12-18T10:25:00.000Z",
+    "updatedAt": "2026-12-18T10:25:00.000Z"
+  }
+]

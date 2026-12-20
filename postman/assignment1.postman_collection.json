@@ -1,0 +1,286 @@
+{
+  "info": {
+    "name": "Assignment 1 - Songs API (Variant 7)",
+    "description": "Postman Collection v2.1 for the pure Node.js Songs REST API (Web Technologies 2 - Back End, Variant 7). Includes all 7 endpoints (plus filter example) and 4 required error cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "songId",
+      "value": "a73f8948-7033-4b48-a9d0-9099fea9a433",
+      "type": "string"
+    },
+    {
+      "key": "createdSongId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Get API Info (GET /)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        },
+        "description": "Returns student full name, group, variant number (7), resource name (Songs), and list of endpoints."
+      },
+      "response": []
+    },
+    {
+      "name": "2. List All Songs (GET /api/songs)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/songs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs"]
+        },
+        "description": "Returns all songs with { count, data }. Can also filter with ?artist=<value> (case-insensitive exact match)."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Filter Songs by Artist (GET /api/songs?artist=queen)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/songs?artist=queen",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs"],
+          "query": [
+            {
+              "key": "artist",
+              "value": "queen"
+            }
+          ]
+        },
+        "description": "Demonstrates case-insensitive exact-match filtering by artist."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Get Song by ID (GET /api/songs/:id)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/songs/{{songId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs", "{{songId}}"]
+        },
+        "description": "Returns a single song record wrapped in { data }."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Create Song (POST /api/songs)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  const json = pm.response.json();",
+              "  if (json.data && json.data.id) {",
+              "    pm.collectionVariables.set('createdSongId', json.data.id);",
+              "  }",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Starboy\",\n  \"artist\": \"The Weeknd\",\n  \"genre\": \"R&B\",\n  \"durationSec\": 230\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/songs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs"]
+        },
+        "description": "Creates a new song and returns 201 Created with Location header."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Replace Song (PUT /api/songs/:id)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Starboy (Remastered)\",\n  \"artist\": \"The Weeknd\",\n  \"genre\": \"Pop\",\n  \"durationSec\": 235\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/songs/{{createdSongId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs", "{{createdSongId}}"]
+        },
+        "description": "Replaces an existing song completely. All required fields must be sent."
+      },
+      "response": []
+    },
+    {
+      "name": "7. Update Song Partially (PATCH /api/songs/:id)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"genre\": \"Synth-pop\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/songs/{{createdSongId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs", "{{createdSongId}}"]
+        },
+        "description": "Updates only the fields provided and refreshes updatedAt."
+      },
+      "response": []
+    },
+    {
+      "name": "8. Delete Song (DELETE /api/songs/:id)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/songs/{{createdSongId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs", "{{createdSongId}}"]
+        },
+        "description": "Deletes the song and returns 204 No Content with an empty body."
+      },
+      "response": []
+    },
+    {
+      "name": "Error 1 - Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"title\": \"Broken JSON\", ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/songs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs"]
+        },
+        "description": "Sends malformed JSON; expects 400 Bad Request without a details array."
+      },
+      "response": []
+    },
+    {
+      "name": "Error 2 - Validation Error (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"genre\": 123,\n  \"durationSec\": -5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/songs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs"]
+        },
+        "description": "Missing required title and artist, invalid genre type, negative durationSec; expects 400 listing all 4 validation errors in details."
+      },
+      "response": []
+    },
+    {
+      "name": "Error 3 - Record Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/songs/00000000-0000-0000-0000-000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs", "00000000-0000-0000-0000-000000000000"]
+        },
+        "description": "Requests a non-existent song ID; expects 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "Error 4 - Unsupported Method (405)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/songs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "songs"]
+        },
+        "description": "Calls DELETE on collection path /api/songs; expects 405 Method Not Allowed with Allow: GET, POST header."
+      },
+      "response": []
+    }
+  ]
+}
